@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor Sewa Saya</title>
+
+<style>
+body {font-family: Arial; margin:0; background:#f4f6f8;}
+header {background:#1e3a8a; color:white; padding:20px; text-align:center;}
+nav {background:#111827; padding:10px; text-align:center; position:sticky; top:0;}
+nav a {color:white; margin:0 10px; text-decoration:none; font-weight:bold;}
+.container {padding:15px; max-width:1000px; margin:auto;}
+.card {background:white; padding:15px; margin:15px 0; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+.motor-img {width:100%; border-radius:10px;}
+button {background:#25D366; color:white; border:none; padding:12px; width:100%; margin-top:10px; border-radius:6px; font-size:16px; cursor:pointer;}
+input, select {width:100%; padding:10px; margin:5px 0 10px; border-radius:5px; border:1px solid #ccc;}
+.grid {display:grid; grid-template-columns:1fr; gap:15px;}
+@media (min-width:700px){
+  .grid {grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Motor Sewa Saya</h1>
+  <p>Mudah • Murah • Cepat</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#motor">Senarai Motor</a>
+  <a href="#harga">Harga</a>
+  <a href="#booking">Booking</a>
+  <a href="#hubungi">Hubungi</a>
+</nav>
+
+<div class="container" id="home">
+  <div class="card">
+    <h2>Selamat Datang</h2>
+    <p>Kami menyediakan motor sewa dengan harga berpatutan dan kondisi terbaik. Tempah sekarang dengan mudah melalui WhatsApp.</p>
+  </div>
+</div>
+
+<div class="container" id="motor">
+  <h2>Senarai Motor</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Yamaha Y15ZR</h3>
+      <img src="y15.jpg" class="motor-img">
+      <p>Motor laju dan sesuai perjalanan jauh.</p>
+    </div>
+
+    <div class="card">
+      <h3>Honda RS150R</h3>
+      <img src="rs150.jpg" class="motor-img">
+      <p>Jimat minyak dan ringan.</p>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="harga">
+  <h2>Harga Sewa</h2>
+  <div class="card">
+    <ul>
+      <li>Yamaha Y15ZR: RM30 / hari</li>
+      <li>Honda RS150R: RM28 / hari</li>
+    </ul>
+  </div>
+</div>
+
+<div class="container" id="booking">
+  <h2>Tempah Sekarang</h2>
+  <div class="card">
+
+    <label>Nama:</label>
+    <input type="text" id="nama">
+
+    <label>Pilih Motor:</label>
+    <select id="motorSelect" onchange="updateMotor()">
+      <option value="30" data-img="y15.jpg">Yamaha Y15ZR (RM30)</option>
+      <option value="28" data-img="rs150.jpg">Honda RS150R (RM28)</option>
+    </select>
+
+    <label>Tarikh Mula:</label>
+    <input type="date" id="startDate" onchange="kiraHari()">
+
+    <label>Tarikh Tamat:</label>
+    <input type="date" id="endDate" onchange="kiraHari()">
+
+    <label>Bilangan Hari:</label>
+    <input type="number" id="hari" readonly>
+
+    <h3>Total: RM <span id="total">0</span></h3>
+
+    <button onclick="hantarWhatsApp()">Booking WhatsApp</button>
+  </div>
+</div>
+
+<div class="container" id="hubungi">
+  <h2>Hubungi Kami</h2>
+  <div class="card">
+    <p>WhatsApp: 60123456789</p>
+    <p>Lokasi: Sungai Way</p>
+  </div>
+</div>
+
+<script>
+function kiraHari(){
+  let start = new Date(document.getElementById("startDate").value);
+  let end = new Date(document.getElementById("endDate").value);
+
+  if(start && end && end >= start){
+    let diff = (end - start) / (1000*60*60*24) + 1;
+    document.getElementById("hari").value = diff;
+    kiraHarga();
+  }
+}
+
+function kiraHarga(){
+  let harga = document.getElementById("motorSelect").value;
+  let hari = document.getElementById("hari").value;
+  let total = harga * hari;
+  document.getElementById("total").innerText = total;
+}
+
+function updateMotor(){
+  kiraHarga();
+}
+
+function hantarWhatsApp(){
+  let nama = document.getElementById("nama").value;
+  let motor = document.getElementById("motorSelect").options[document.getElementById("motorSelect").selectedIndex].text;
+  let hari = document.getElementById("hari").value;
+  let total = document.getElementById("total").innerText;
+
+  let mesej = `Nama: ${nama}%0AMotor: ${motor}%0AHari: ${hari}%0ATotal: RM${total}`;
+
+  window.open(`https://wa.me/60123456789?text=${mesej}`);
+}
+</script>
+
+</body>
+</html>
